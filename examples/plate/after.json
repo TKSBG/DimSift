@@ -1,0 +1,62 @@
+{
+  "path": "after.pdf",
+  "sha256": "0e2d2402bb403143fe1ff63e52d0c7984bd2a6dbc5f851fe03136ede64fd9430",
+  "engine": "PDFium via pypdfium2 5.13.0",
+  "pages": [
+    {
+      "paper_mm": [
+        420.0,
+        297.0
+      ],
+      "origin_from_paper_lower_left_mm": [
+        0,
+        0
+      ],
+      "dpi": 480,
+      "warnings": [],
+      "stats": {
+        "text_objects": 59,
+        "chars": 333,
+        "segments": 731,
+        "line_ink_hits": 0,
+        "text_ink_hits": 0,
+        "near_glyph": 0,
+        "in_text_gap": 1
+      },
+      "line_ink_hits": [],
+      "cross_text_pairs": [],
+      "near_glyph": [],
+      "in_text_gap": [
+        {
+          "text": "43±0.05",
+          "text_id": 370,
+          "box_mm": [
+            327.912,
+            111.709,
+            331.497,
+            125.282
+          ],
+          "path_id": 351,
+          "line_mm": [
+            [
+              262.0,
+              115.0
+            ],
+            [
+              355.2,
+              115.0
+            ]
+          ],
+          "length_mm": 93.2,
+          "width_mm": 0.25,
+          "direction": "horizontal",
+          "glyphs": "",
+          "ink_mm2": 0.0,
+          "ink_pixels": 0
+        }
+      ]
+    }
+  ],
+  "version": "0.3.0",
+  "exit_code": 0
+}

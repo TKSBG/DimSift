@@ -1,0 +1,137 @@
+{
+  "path": "before.pdf",
+  "sha256": "e8ead7bba1eb8e78e63004bc9d6b133b9fd8d0c3b7bcc431ee59d4bb716e58a8",
+  "engine": "PDFium via pypdfium2 5.13.0",
+  "pages": [
+    {
+      "paper_mm": [
+        420.0,
+        297.0
+      ],
+      "origin_from_paper_lower_left_mm": [
+        0,
+        0
+      ],
+      "dpi": 480,
+      "warnings": [],
+      "stats": {
+        "text_objects": 61,
+        "chars": 338,
+        "segments": 1855,
+        "line_ink_hits": 3,
+        "text_ink_hits": 1,
+        "near_glyph": 0,
+        "in_text_gap": 0
+      },
+      "line_ink_hits": [
+        {
+          "text": "22±0.05",
+          "text_id": 447,
+          "box_mm": [
+            151.248,
+            259.503,
+            164.746,
+            263.062
+          ],
+          "path_id": 494,
+          "line_mm": [
+            [
+              142.0,
+              261.3
+            ],
+            [
+              176.0,
+              261.3
+            ]
+          ],
+          "length_mm": 34.0,
+          "width_mm": 0.25,
+          "direction": "horizontal",
+          "glyphs": "22±005",
+          "ink_mm2": 0.87645,
+          "ink_pixels": 313
+        },
+        {
+          "text": "φ146±0.05",
+          "text_id": 275,
+          "box_mm": [
+            246.999,
+            253.88,
+            265.215,
+            258.126
+          ],
+          "path_id": 496,
+          "line_mm": [
+            [
+              241.0,
+              256.0
+            ],
+            [
+              278.0,
+              256.0
+            ]
+          ],
+          "length_mm": 37.0,
+          "width_mm": 0.25,
+          "direction": "horizontal",
+          "glyphs": "φ146±005",
+          "ink_mm2": 0.83445,
+          "ink_pixels": 298
+        },
+        {
+          "text": "φ52H7",
+          "text_id": 477,
+          "box_mm": [
+            180.895,
+            150.809,
+            185.205,
+            160.386
+          ],
+          "path_id": 495,
+          "line_mm": [
+            [
+              183.9,
+              151.0
+            ],
+            [
+              183.9,
+              162.6
+            ]
+          ],
+          "length_mm": 11.6,
+          "width_mm": 0.25,
+          "direction": "vertical",
+          "glyphs": "φ52H7",
+          "ink_mm2": 0.65804,
+          "ink_pixels": 235
+        }
+      ],
+      "cross_text_pairs": [
+        {
+          "text": "8×φ14 通孔 均布",
+          "text_id": 280,
+          "box_mm": [
+            374.0,
+            269.514,
+            404.974,
+            274.552
+          ],
+          "other": "锪平底孔 φ22 深 6",
+          "other_id": 281,
+          "other_box_mm": [
+            374.0,
+            267.229,
+            405.107,
+            272.036
+          ],
+          "ink_mm2": 0.97726,
+          "ink_pixels": 349
+        }
+      ],
+      "near_glyph": [],
+      "in_text_gap": []
+    }
+  ],
+  "version": "0.3.0",
+  "exit_code": 1
+}

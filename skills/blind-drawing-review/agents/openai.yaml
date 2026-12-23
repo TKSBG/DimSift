@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blind Drawing Review"
+  short_description: "Read a drawing independently before comparing evidence"
+  default_prompt: "Use $blind-drawing-review for a fresh reading of this drawing, then compare the locked findings with the supplied model."

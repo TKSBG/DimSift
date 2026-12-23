@@ -1,0 +1,3 @@
+feature,kind,stock_min_mm,stock_max_mm,final_min_mm,final_max_mm,offset_max_mm,required_mm
+B1,od,32.60,33.40,31.96,32.00,0.05,0.30
+B2,bore,15.80,15.98,16.00,16.04,0.03,0.05

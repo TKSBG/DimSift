@@ -1,0 +1,47 @@
+DimSift  |  Windows x64  |  CPython 3.12  |  离线安装
+
+直接体验
+完整解压到可写的本地文件夹，双击 demo.html。模型需要 WebGL 2。
+图纸和工艺卡均为教学样例，禁止加工。
+
+检查自己的图
+1. 准备含 venv 和 ensurepip 的 64 位 Windows 版 CPython 3.12。
+   双击 install.cmd。脚本用本机已有的解释器和 wheels 内的三个包
+   创建当前文件夹的 .venv。无需管理员权限，不修改系统 PATH 或全局包。
+2. 将一份可信矢量 PDF 拖到 review.cmd 上。双击它可检查 A 版样图，
+   预期出现 3 处图线压字和 1 处文字重叠。
+3. 浏览器打开中文报告。每次检查都在 reports 中创建单独的子文件夹，
+   保留 report.html 与 report.json，不改动源图。报告含图纸信息，勿外传。
+   内容依赖 PDF 对象和字形。零命中不能证明图样或制造要求正确。
+4. 若未找到解释器，在命令提示符设置 DIMSIFT_PYTHON 为 python.exe 的
+   完整路径后运行 install.cmd。不要移动已生成的 .venv。换位置请重新解压安装。
+   卸载时先另存报告，再移除本文件夹即可。skills 供自选，安装脚本不注册它们。
+
+命令行测试（不暂停、不自动打开浏览器）
+  install.cmd --quiet
+  review.cmd --quiet
+  review.cmd --quiet "examples\flange\after.pdf"
+  .venv\Scripts\python.exe -I -m dimsift inspect --help
+
+检查退出码：0 无命中，1 有命中，2 出错，3 覆盖不足需人工复核。
+安装退出码：0 成功，2 失败。
+DimSift 的许可证见 LICENSE，依赖许可证见 third-party 和原版 wheel。
+
+English
+Extract the entire ZIP into a short, writable local path. Open demo.html for
+an offline tour. The optional 3D model uses WebGL 2. Training files only.
+Do not manufacture from these drawings.
+
+For new inspections, install CPython 3.12 x64 with venv and ensurepip first.
+Run install.cmd to create a private .venv using the three supplied wheels.
+Set DIMSIFT_PYTHON to the full path of python.exe if detection fails.
+Drag one trusted vector PDF onto review.cmd or double-click for the four-hit
+sample. Each run creates a new folder in reports. The HTML report opens in
+Chinese with an English switch. Treat the reports as copies of the source.
+No findings cannot establish engineering correctness or release readiness.
+
+Use the commands above for unattended operation. Exit codes are 0 for no
+findings, 1 for findings, 2 for errors, 3 for incomplete coverage.
+Back up your reports before removing the folder. Reinstall from a fresh
+extraction after moving. Agent skills are included for manual use only.
+See LICENSE, third-party and the unmodified wheels for license terms.

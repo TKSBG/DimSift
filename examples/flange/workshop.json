@@ -1,0 +1,169 @@
+{
+  "drawing": "DS-001",
+  "revision": "B",
+  "part": "Stepped flange sleeve",
+  "source": "after.pdf",
+  "nominal_mm": {
+    "flange_od": 180,
+    "flange_thickness": 22,
+    "hub_od": 96,
+    "nose_od": 80,
+    "nose_length": 16,
+    "length": 84,
+    "bore": 52,
+    "socket": 64,
+    "socket_depth": 12,
+    "pcd": 146,
+    "drill": 14,
+    "counterbore": 22,
+    "counterbore_depth": 6
+  },
+  "holes": 8,
+  "material": "45 steel",
+  "stock": null,
+  "tolerances": {
+    "linear_mm": 0.1,
+    "angular_deg": 0.5,
+    "bore_fit": "H7",
+    "bore_upper_mm": 0.03,
+    "bore_lower_mm": 0,
+    "nose_fit": "h6",
+    "nose_lower_mm": -0.019,
+    "nose_upper_mm": 0,
+    "cylindricity_mm": 0.01,
+    "runout_mm": 0.02,
+    "perpendicularity_mm": 0.03,
+    "explicit_plus_minus_mm": {
+      "flange_od": 0.1,
+      "hub_od": 0.05,
+      "length": 0.1,
+      "flange_thickness": 0.05,
+      "socket": 0.05,
+      "pcd": 0.05
+    }
+  },
+  "finish": {
+    "main_bore_nose_rear_ra_um": 1.6,
+    "other_ra_um": 3.2
+  },
+  "measurements": null,
+  "operations": [
+    {
+      "op": "00",
+      "title": "Verify the blank",
+      "setup": "Planning hold",
+      "work": "Confirm grade 45 steel and blank condition. Check the stock envelope, machining allowance and grip length.",
+      "check": "Select a fixture and assess capability for fits, form and finish."
+    },
+    {
+      "op": "10",
+      "title": "Establish axis A",
+      "setup": "First turning setup",
+      "work": "Grip the rough nose end. Face the rear (R), turn Ø{flange_od} and finish Ø{bore} {bore_fit} through. The straight bore defines A.",
+      "check": "Clear the bore exit. Inspect bore form and squareness of R to A."
+    },
+    {
+      "op": "20",
+      "title": "Reverse the part",
+      "setup": "Second turning setup",
+      "work": "Centre a short mandrel in the straight bore. Seat R on a stop. Face to length {length} and flange thickness {flange_thickness}.",
+      "check": "Keep clear of the bore transitions. Check seating and distortion."
+    },
+    {
+      "op": "25",
+      "title": "Finish the steps",
+      "setup": "Same setup",
+      "work": "Turn the Ø{hub_od} hub and Ø{nose_od} {nose_fit} nose, length {nose_length}. Cut the Ø{socket} socket {socket_depth} deep from the nose.",
+      "check": "Keep the socket tool clear of the mandrel. Verify nose runout to A and finish."
+    },
+    {
+      "op": "30",
+      "title": "Drill the pattern",
+      "setup": "Drilling fixture",
+      "work": "Relocate on the bore and R. Drill {holes} x Ø{drill} through, equally spaced on Ø{pcd} PCD. Cut flat-bottom recesses Ø{counterbore} x {counterbore_depth} from the hub side.",
+      "check": "Check all hole exits. Verify depth from the hub-side flange face."
+    },
+    {
+      "op": "40",
+      "title": "Release the part",
+      "setup": "Free state",
+      "work": "Deburr without adding a chamfer. Clean and inspect the unclamped part using card 02. Apply rust protection.",
+      "check": "Recheck bore size and form after release. Retain the individual readings."
+    }
+  ],
+  "inspection": [
+    [
+      "Flange OD",
+      "Ø{flange_od} ±{flange_od_tol}",
+      "Outside micrometer at two angles."
+    ],
+    [
+      "Hub OD",
+      "Ø{hub_od} ±{hub_od_tol}",
+      "Micrometer at two axial positions."
+    ],
+    [
+      "Nose OD · {nose_fit}",
+      "{nose_range}",
+      "Micrometer at two sections and angles."
+    ],
+    [
+      "Main bore · {bore_fit}",
+      "{bore_range}",
+      "Bore gauge at two depths and angles."
+    ],
+    [
+      "Overall length",
+      "{length} ±{length_tol}",
+      "Height gauge from R to nose face."
+    ],
+    [
+      "Flange thickness",
+      "{flange_thickness} ±{flange_thickness_tol}",
+      "Height gauge from R, between holes."
+    ],
+    [
+      "Nose length",
+      "{nose_length} ±{nose_length_tol}",
+      "Height difference, nose to shoulder."
+    ],
+    [
+      "Socket ID / depth",
+      "Ø{socket}±{socket_tol} / {socket_depth}±{socket_depth_tol}",
+      "Bore gauge / depth gauge at nose."
+    ],
+    [
+      "PCD / equal pitch",
+      "Ø{pcd}±{pcd_tol} / {pitch}°*",
+      "CMM centres and angular spacing."
+    ],
+    [
+      "Bore cylindricity",
+      "{cylindricity_mm}",
+      "Form tester, axial and circular traces."
+    ],
+    [
+      "Nose circ. runout",
+      "{runout_mm} to A",
+      "Indicator at each section, full turn on A."
+    ],
+    [
+      "R perpendicularity",
+      "{perpendicularity_mm} to A",
+      "CMM, two parallel planes normal to A."
+    ],
+    [
+      "Bore / nose / R",
+      "Ra {main_bore_nose_rear_ra_um} µm",
+      "Profilometer on bore, nose OD and R."
+    ],
+    [
+      "Other surfaces",
+      "Ra {other_ra_um} µm",
+      "Profile traces including other hole walls."
+    ]
+  ],
+  "hole_checks": "All three sizes ±{drill_tol} mm. Gauge both diameters. Check exits and depth from the hub-side flange face.",
+  "section": "B-B",
+  "projection": "First-angle"
+}

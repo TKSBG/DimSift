@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DimSift · DS-001</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px "Segoe UI","Microsoft YaHei",sans-serif;color:#1b3448;background:#e9eef1}
+header,.name,nav,footer,aside{display:flex;align-items:center}
+header{height:68px;padding:0 24px;background:#112538;color:white;gap:20px;justify-content:space-between}
+.name{gap:10px;font-size:23px;font-weight:700;letter-spacing:-.8px}
+.name span{font:13px Consolas,monospace;color:#acd0df;letter-spacing:1px;border-left:1px solid #516a81;padding:4px 0 4px 15px;margin-left:8px}
+button,a{font:inherit;border:0;background:none;color:inherit;cursor:pointer;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid #76ddd0;outline-offset:-3px}
+nav{height:100%;gap:6px}nav button{font-size:15px;height:100%;position:relative;color:#cadee9;padding:0 clamp(10px,1.5vw,30px);white-space:nowrap}
+nav button b{font:13px Consolas,monospace;color:#83a4bb;margin-right:8px}
+nav button:hover,nav button[aria-pressed=true]{background:#1e384c;color:#fff}
+nav button[aria-pressed=true] b{color:#5fe0cc}
+nav button[aria-pressed=true]:after{content:"";display:block;background:#55deca;position:absolute;bottom:0;left:0;right:0;height:3px}
+#language{font-size:13px;border-radius:5px;padding:6px 12px;border:1px solid #678092}
+section{height:calc(100dvh - 112px);min-height:390px}
+iframe{display:block;border:0;width:100%;height:100%}
+[hidden]{display:none!important}
+footer{background:#112538;color:#b5cddd;min-height:44px;padding:0 25px;gap:18px;font-size:13px}
+footer a{color:#74e5d1;font-weight:600}footer a:hover{text-decoration:underline}
+#label{flex:1;font-weight:500;color:#fff}
+aside{background:white;justify-content:center;height:48px;border-bottom:1px solid #ccd8dd;gap:8px}
+aside button{font-size:14px;color:#50677a;border-radius:4px;padding:6px 18px}
+aside button[aria-pressed=true]{background:#dbf5ef;color:#00635a;font-weight:600}
+#paper{display:block;margin:17px auto 0;height:calc(100% - 82px);width:calc(100% - 50px);object-fit:contain;filter:drop-shadow(0 3px 6px #17344a26)}
+@media(max-width:960px){.name span,nav button b{display:none}nav{gap:0}header{gap:4px;padding:0 13px}}
+@media(max-width:740px){header{height:96px;flex-wrap:wrap;padding:0;gap:0}.name{padding-left:14px;font-size:19px;height:49px}.name span{display:block}#language{margin-right:12px}nav{order:3;height:47px;width:100%}nav button{font-size:13px;padding:0 4px;flex:1}section{height:calc(100dvh - 148px)}footer{gap:8px;min-height:52px;font-size:12px;padding:5px 13px}#limit{display:none}#paper{width:98%}}
+</style>
+<header>
+<div class="name"><svg width="33" height="33" viewBox="0 0 36 36" fill="none" stroke="#55deca" stroke-width="2.8"><path d="M3 13V4h9m12 0h9v9M3 23v9h9m12 0h9v-9"/><circle cx="18" cy="18" r="9"/><path d="M7 18h22" stroke="#fff" stroke-width="2.3"/></svg>DimSift<span>DS-001</span></div>
+<nav><button></button><button></button><button></button><button></button></nav>
+<button id="language"></button>
+</header>
+<section>
+<iframe title="DimSift"></iframe>
+<aside hidden><button></button><button></button></aside>
+<img hidden id="paper" alt="">
+</section>
+<footer><span id="label"></span><span id="limit"></span><a id="source" target="_blank" rel="noopener"></a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const tabs=Array.from(document.querySelectorAll('nav button')),cards=Array.from(document.querySelectorAll('aside button'));
+const frame=document.querySelector('iframe'),bar=document.querySelector('aside'),params=new URLSearchParams(location.search);
+const folder='examples/flange/',views=['model','before','after','cards'];
+let page=Math.max(0,views.indexOf(location.hash.slice(1)||"before")),card=0;
+let zh=(params.get('lang')||navigator.language).toLowerCase().startsWith('zh');
+const t=(en,cn)=>zh?cn:en;
+function render(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ $('language').textContent=t('中文','English');
+ const titles=t(['3D model','Plot A','Plot B','Shop cards'],['三维模型','原图审查','修订复查','工艺与首检']);
+ tabs.forEach((btn,i)=>{
+  btn.innerHTML='<b>0'+(i+1)+'</b>'+titles[i];
+  btn.setAttribute('aria-pressed',String(page===i));
+ });
+ $('label').textContent=t(['Stepped flange sleeve  /  STEP','ZWCAD Mechanical  ·  A3  /  Rev A · Seeded faults','ZWCAD Mechanical  ·  A3  /  Rev B','Rev B  /  Blank training forms'],
+ ['阶梯法兰套  /  STEP','中望 CAD 机械版  ·  A3  /  A 版 · 预置问题','中望 CAD 机械版  ·  A3  /  B 版','B 版  /  可填写的空白样卡'])[page];
+ $('limit').textContent=t('Training only · Do not manufacture','教学示例，禁止加工');
+ $('source').textContent=(page===0?t('Get STEP','下载 STEP'):page===3?t('Fillable PDF','打开可填 PDF'):t('Original PDF','打开原图 PDF'))+' ↗';
+ $('source').href=folder+['flange.step','before.pdf','after.pdf','workshop.pdf'][page];
+ $('source').toggleAttribute('download',page===0);
+ frame.hidden=page===3;bar.hidden=$('paper').hidden=page!==3;
+ if(page===3){
+  frame.src='about:blank';
+  cards.forEach((btn,i)=>{
+   btn.setAttribute('aria-pressed',String(card===i));
+   btn.textContent=t(['Process plan','First article'],['加工工艺卡','首件检验卡'])[i];
+  });
+  $('paper').alt=cards[card].textContent;
+  $('paper').src=folder+'card'+(card+1)+'.png';
+ }else{
+  frame.title=titles[page];
+  const pose=params.get('pose');
+  frame.src=folder+views[page]+'.html?embed=1&lang='+(zh?'zh':'en')+(page===0&&pose!==null?'&pose='+encodeURIComponent(pose):'');
+ }
+}
+$('language').onclick=()=>{zh=!zh;render()};
+tabs.forEach((btn,i)=>btn.onclick=()=>{location.hash=views[i]});
+cards.forEach((btn,i)=>btn.onclick=()=>{card=i;render()});
+window.onhashchange=()=>{page=Math.max(0,views.indexOf(location.hash.slice(1)||"before"));render()};
+render();
+</script>
+</html>

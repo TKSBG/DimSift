@@ -1,0 +1,4 @@
+interface:
+  display_name: "DimSift Drawing Review"
+  short_description: "Check vector PDF line and text collisions"
+  default_prompt: "Use $drawing-review to inspect this PDF and confirm which line crossings obscure text."

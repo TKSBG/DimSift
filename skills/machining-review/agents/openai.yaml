@@ -1,0 +1,4 @@
+interface:
+  display_name: "Machining Review"
+  short_description: "Review tolerances, machining stock and first-piece checks"
+  default_prompt: "Use $machining-review to check this operation plan and prepare a first-piece inspection sheet."

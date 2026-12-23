@@ -4,7 +4,20 @@
 
 [English](README.md) · [中望机械版原图](examples/flange/before.pdf) · [修订图](examples/flange/after.pdf) · [STEP](examples/flange/flange.step)
 
-![DimSift 在中望机械版 A3 工程图上定位四处问题](docs/assets/dimsift.gif)
+![四套中望机械版 A3 工程图的检查与修订复查](docs/assets/dimsift.gif)
+
+## 四个可以切换的案例
+
+解压后打开 [demo.html](demo.html)，在第二排选择零件。切换时会保留当前的模型、审图、复查或卡片页面。四个零件都有成对的中望机械版 A3 图、可旋转模型和可填写的工艺与首检卡。
+
+| 零件 | 试着回答 | A 版候选 → B 版 |
+|---|---|---|
+| [DS-001 阶梯法兰套](examples/flange/after.pdf) | 分布圆直径公差能代替位置度吗？ | 4 → 0 |
+| [DS-002 空心阶梯轴](examples/spindle/after.pdf) | 35 是量到环槽的哪一侧？ | 4 → 0 |
+| [DS-003 槽孔定位板](examples/plate/after.pdf) | 长圆槽标注 30，为什么总长是 46？ | 3 → 0 |
+| [DS-004 双孔连杆](examples/link/after.pdf) | 两个锪孔分别与哪个直孔配对？ | 4 → 0 |
+
+[独立读图答案、模型和图卡](docs/case-review.md) · [三例几何核对](docs/case-geometry.md)。计数单位为相交的 PDF 对象对，一条线可能同时压住直径数值和偏差。
 
 ## 先试一张图
 

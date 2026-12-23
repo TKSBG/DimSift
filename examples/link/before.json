@@ -1,0 +1,137 @@
+{
+  "path": "before.pdf",
+  "sha256": "ce3ff08d26bc9d5331d666e1849286fe40a10b4ed11aeded65d1f91ae54acb84",
+  "engine": "PDFium via pypdfium2 5.13.0",
+  "pages": [
+    {
+      "paper_mm": [
+        420.0,
+        297.0
+      ],
+      "origin_from_paper_lower_left_mm": [
+        0,
+        0
+      ],
+      "dpi": 480,
+      "warnings": [],
+      "stats": {
+        "text_objects": 55,
+        "chars": 294,
+        "segments": 665,
+        "line_ink_hits": 3,
+        "text_ink_hits": 1,
+        "near_glyph": 0,
+        "in_text_gap": 0
+      },
+      "line_ink_hits": [
+        {
+          "text": "132±0.05",
+          "text_id": 318,
+          "box_mm": [
+            182.505,
+            80.503,
+            197.49,
+            84.087
+          ],
+          "path_id": 342,
+          "line_mm": [
+            [
+              170.0,
+              83.1
+            ],
+            [
+              219.0,
+              83.1
+            ]
+          ],
+          "length_mm": 49.0,
+          "width_mm": 0.25,
+          "direction": "horizontal",
+          "glyphs": "132±005",
+          "ink_mm2": 0.41443,
+          "ink_pixels": 148
+        },
+        {
+          "text": "φ36",
+          "text_id": 274,
+          "box_mm": [
+            117.288,
+            186.783,
+            123.24,
+            191.054
+          ],
+          "path_id": 341,
+          "line_mm": [
+            [
+              109.0,
+              187.3
+            ],
+            [
+              137.0,
+              187.3
+            ]
+          ],
+          "length_mm": 28.0,
+          "width_mm": 0.25,
+          "direction": "horizontal",
+          "glyphs": "φ",
+          "ink_mm2": 0.07,
+          "ink_pixels": 25
+        },
+        {
+          "text": "0",
+          "text_id": 276,
+          "box_mm": [
+            126.526,
+            186.496,
+            127.503,
+            189.07
+          ],
+          "path_id": 341,
+          "line_mm": [
+            [
+              109.0,
+              187.3
+            ],
+            [
+              137.0,
+              187.3
+            ]
+          ],
+          "length_mm": 28.0,
+          "width_mm": 0.25,
+          "direction": "horizontal",
+          "glyphs": "0",
+          "ink_mm2": 0.0672,
+          "ink_pixels": 24
+        }
+      ],
+      "cross_text_pairs": [
+        {
+          "text": "2×R36",
+          "text_id": 191,
+          "box_mm": [
+            320.0,
+            86.905,
+            330.019,
+            90.274
+          ],
+          "other": "锪孔深度相同",
+          "other_id": 197,
+          "other_box_mm": [
+            320.0,
+            84.889,
+            340.342,
+            89.777
+          ],
+          "ink_mm2": 0.61324,
+          "ink_pixels": 219
+        }
+      ],
+      "near_glyph": [],
+      "in_text_gap": []
+    }
+  ],
+  "version": "0.2.0",
+  "exit_code": 1
+}

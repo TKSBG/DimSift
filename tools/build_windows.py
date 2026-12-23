@@ -40,9 +40,10 @@ def contents(dist, wheels):
         copy(fname, WINDOWS / fname)
     for fname in ("LICENSE", "demo.html"):
         copy(fname, ROOT / fname)
-    for fname in EXAMPLES:
-        name = "examples/flange/" + fname
-        copy(name, ROOT / name)
+    for case in ("flange", "spindle", "plate", "link"):
+        for fname in EXAMPLES:
+            name = "examples/" + case + "/" + fname.replace("flange.step", case + ".step")
+            copy(name, ROOT / name)
     for skill in SKILLS:
         folder = ROOT / "skills" / skill
         if not (folder / "SKILL.md").is_file():

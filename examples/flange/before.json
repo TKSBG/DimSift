@@ -1,6 +1,6 @@
 {
   "path": "before.pdf",
-  "sha256": "7718ae9de10d1aa40790c8b3e543bb2baf494eb048d39061f017a156e49ad87e",
+  "sha256": "e8ead7bba1eb8e78e63004bc9d6b133b9fd8d0c3b7bcc431ee59d4bb716e58a8",
   "engine": "PDFium via pypdfium2 5.13.0",
   "pages": [
     {
@@ -26,14 +26,14 @@
       "line_ink_hits": [
         {
           "text": "22±0.05",
-          "text_id": 454,
+          "text_id": 447,
           "box_mm": [
             151.248,
             259.503,
             164.746,
             263.062
           ],
-          "path_id": 399,
+          "path_id": 494,
           "line_mm": [
             [
               142.0,
@@ -60,7 +60,7 @@
             265.215,
             258.126
           ],
-          "path_id": 401,
+          "path_id": 496,
           "line_mm": [
             [
               241.0,
@@ -80,14 +80,14 @@
         },
         {
           "text": "φ52H7",
-          "text_id": 484,
+          "text_id": 477,
           "box_mm": [
             180.895,
             150.809,
             185.205,
             160.386
           ],
-          "path_id": 400,
+          "path_id": 495,
           "line_mm": [
             [
               183.9,
@@ -132,6 +132,6 @@
       "in_text_gap": []
     }
   ],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "exit_code": 1
 }

@@ -19,7 +19,8 @@ Add a regression test showing the issue before changing the detector. Keep milli
 
 - [STEP comparison and model rebuild](docs/geometry.md) uses Open CASCADE. With the same dependency installed, `python tools/build_viewer.py` regenerates the WebGL preview from the STEP.
 - `python tools/build_cards.py` regenerates the blank training forms from `examples/flange/workshop.json`. Render the two pages at 1.9× using `python tools/render_cards.py`. Check that all fields remain blank.
-- ZWCAD Mechanical produced the two reference PDFs separately. Preserve them for the comparison tests. To reproduce the reports, run the two commands in the README, replacing the output names with the matching sample paths. Use `--force` only when deliberately updating those fixtures.
+- For DS-002 through DS-004, run `python tools/build_models.py --check` to check the existing STEP solids, `python tools/build_viewer.py --all` for all previews and `python tools/build_case_cards.py` for the new blank forms and thumbnails. Run `python tools/verify_cases.py --self-test` to compare the six additional plots and exercise deliberately altered outlines.
+- ZWCAD Mechanical produced the reference PDFs separately. Preserve them for the comparison tests. To reproduce the reports, run the two commands in the README, replacing the output names with the matching sample paths. Use `--force` only when deliberately updating those fixtures.
 - Build a standard wheel with `python -m pip wheel . --no-deps -w dist`. The [offline Windows builder](tools/build_windows.py) lists the pinned dependency wheels and packaging commands. Verify on an extracted copy. The builder does not publish files.
 
 DimSift contributions are distributed under [Apache-2.0](LICENSE). Third-party libraries, embedded fonts and product marks retain their respective terms. The offline bundle carries dependency license texts alongside their original wheels.

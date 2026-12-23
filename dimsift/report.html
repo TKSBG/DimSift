@@ -83,10 +83,27 @@ function paint(){
  if(w<=vw)x=(vw-w)/2;if(h<=vh)y=(vh-h)/2;
  Object.assign(paper.style,{width:w+'px',height:h+'px',transform:'translate('+x+'px,'+y+'px)'});
  $('zoom').textContent=Math.round(scale*100)+'%';$('minus').disabled=scale<=1;$('plus').disabled=scale>=10;
+ const placed=[];
  Array.from($('marks').children).forEach((b,i)=>{
    const [a,c,u,v]=current().hits[i].rect;
    Object.assign(b.style,{left:(a*w-5)+'px',top:(c*h-5)+'px',width:(u*w+10)+'px',height:(v*h+10)+'px'});
-   b.classList.toggle('flip',a*w<36);b.classList.toggle('low',c*h<19);b.classList.toggle('active',i===selected);
+   // Several PDF text objects may belong to the same toleranced dimension.
+   // Keep each finding selectable even when the marks share a corner.
+   const left=a*w-5, top=c*h-5, right=left+Math.max(12,u*w+10);
+   const dx=left<32, dy=top<16?0:-16;
+   let best=null;
+   for(const flip of [dx,!dx]){
+    for(const shift of [0,30,-30,60,-60]){
+     const px=flip?right+5:left-30,py=top+dy+shift;
+     const outside=px<0||px+25>w||py<0||py+25>h;
+     const touching=placed.some(([cx,cy])=>Math.abs(px-cx)<29&&Math.abs(py-cy)<29);
+     const score=Number(outside)*200+Number(touching)*100+Math.abs(shift)+Number(flip!==dx);
+     if(!best||score<best.score)best={flip,px,py,score};
+    }
+   }
+   placed.push([best.px,best.py]);
+   b.classList.toggle('flip',best.flip);b.firstChild.style.top=(best.py-top)+'px';
+   b.classList.toggle('active',i===selected);
  });
  Array.from($('issues').children).forEach((b,i)=>b.classList.toggle('active',selected===i));
 }

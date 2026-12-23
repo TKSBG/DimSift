@@ -4,7 +4,20 @@
 
 [简体中文](README.zh-CN.md) · [Try the drawings](#spot-the-four-edits) · [Check the STEP geometry](docs/geometry.md) · [Agent skills](#three-review-skills)
 
-![DimSift locating four seeded collisions on a ZWCAD Mechanical drawing](docs/assets/dimsift.gif)
+![DimSift inspecting four ZWCAD Mechanical drawings and their revisions](docs/assets/dimsift.gif)
+
+## Four parts, four reading challenges
+
+Open [demo.html](demo.html) locally from the extracted source ZIP. Switch parts without losing the current view. Each case includes a rotatable model, two ZWCAD Mechanical plots and blank process and inspection forms.
+
+| Part | What would you check? | A → B findings |
+|---|---|---|
+| [DS-001 · Flange sleeve](examples/flange/after.pdf) | Does bolt-circle diameter control hole position? | 4 → 0 |
+| [DS-002 · Hollow spindle](examples/spindle/after.pdf) | Which groove wall sits 35 mm from the end? | 4 → 0 |
+| [DS-003 · Fixture plate](examples/plate/after.pdf) | How does a 30 mm pitch give a 46 mm slot? | 3 → 0 |
+| [DS-004 · Twin-bore link](examples/link/after.pdf) | Which bore gets the larger counterbore? | 4 → 0 |
+
+[Independent readings, models and cards](docs/case-review.md) · [Verify the three additional parts](docs/case-geometry.md). Counts refer to PDF object pairs. One stroke can affect several objects.
 
 ## Spot the four edits
 

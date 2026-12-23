@@ -2,6 +2,7 @@ DimSift  |  Windows x64  |  CPython 3.12  |  离线安装
 
 直接体验
 完整解压到可写的本地文件夹，双击 demo.html。模型需要 WebGL 2。
+第二排可切换阶梯法兰套、空心阶梯轴、槽孔定位板和双孔连杆。
 图纸和工艺卡均为教学样例，禁止加工。
 
 检查自己的图
@@ -35,7 +36,7 @@ Do not manufacture from these drawings.
 For new inspections, install CPython 3.12 x64 with venv and ensurepip first.
 Run install.cmd to create a private .venv using the three supplied wheels.
 Set DIMSIFT_PYTHON to the full path of python.exe if detection fails.
-Drag one trusted vector PDF onto review.cmd or double-click for the four-hit
+Drag one trusted vector PDF onto review.cmd or double-click for the flange four-hit
 sample. Each run creates a new folder in reports. The HTML report opens in
 Chinese with an English switch. Treat the reports as copies of the source.
 No findings cannot establish engineering correctness or release readiness.

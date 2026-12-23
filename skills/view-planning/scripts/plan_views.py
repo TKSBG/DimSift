@@ -184,5 +184,6 @@ if __name__ == "__main__":
         with a.out.open("x", encoding="utf8") as f:
             f.write(result)
     else:
+        sys.stdout.reconfigure(encoding="utf-8")
         print(result)
     sys.exit(0 if z["suggested"] else 2)

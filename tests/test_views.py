@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -16,6 +17,7 @@ def run_script(name, *args):
     return subprocess.run(
         [sys.executable, "-B", SKILL / "scripts" / name, *args],
         capture_output=True, encoding="utf-8", timeout=60,
+        env=dict(os.environ, PYTHONIOENCODING="cp1252"),
     )
 
 

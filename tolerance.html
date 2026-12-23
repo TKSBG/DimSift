@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DimSift · Stack calculator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#17334b;background:#edf2f4;font-variant-numeric:tabular-nums}
+header{background:#112538;color:white}
+header>div,main{max-width:1140px;margin:auto;padding:0 28px}
+header>div,.row,nav{display:flex;align-items:center;gap:18px}
+header>div{min-height:67px}
+a{color:#006557;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+header a{color:#7debd7}strong{font-size:23px;letter-spacing:-.7px}
+#lang{margin-left:auto;background:none;color:white;border-color:#62788b}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:-.8px;margin:27px 0 6px}
+p{margin:7px 0 17px;color:#516879}nav{gap:6px;flex-wrap:wrap;margin-bottom:18px}
+button,nav a{cursor:pointer;font:inherit;font-weight:600;padding:7px 14px;background:white;border:1px solid #bdcdd3;border-radius:6px;color:#17334b}
+button:hover,nav a:hover{border-color:#007769;text-decoration:none}
+nav a[aria-current=true],#save{background:#06695d;border-color:#06695d;color:#fff}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+article{padding:22px 25px 24px;border:1px solid #d4dfe3;border-radius:12px;background:#fff}
+.row{justify-content:space-between;flex-wrap:wrap;gap:8px}
+h2{font-size:18px;margin:0}#reset{padding:4px 10px;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:12px 0 16px}
+th,td{height:51px;text-align:left;border-bottom:1px solid #e0e9ec;padding:5px}
+th{font-size:13px;color:#516879;height:35px;font-weight:500}
+td+td,th+th{text-align:right}
+td:first-child{color:#087262;font-size:20px;width:23px}
+td:nth-child(2){text-align:left}
+input{font:16px Consolas,monospace;border-radius:4px;border:1px solid #c0d1d6;text-align:right;padding:7px;width:100%;max-width:105px;color:#142d43}
+input:focus{outline:2px solid #119f90}
+input[aria-invalid=true]{border-color:#bd4e17;background:#fff3f1}
+#output{background:#112c40;color:#fff;border-color:#112c40}
+#output p{color:#b1c9d7;margin:2px 0 8px}
+#range{color:#87f4d8;font-size:clamp(25px,3vw,35px);letter-spacing:-.5px;font-weight:600;margin:6px 0}
+#eq{margin-top:16px;overflow-wrap:anywhere}
+#track{height:15px;border-radius:3px;display:flex;overflow:hidden;margin:15px 0 10px}
+#track i{transition:width .16s}
+#list{margin:0;padding:0;list-style:none}
+#list li{display:flex;align-items:center;margin:5px 0}
+#list i{width:11px;height:11px;border-radius:2px;margin-right:10px}
+#list span{margin-left:auto}
+#verdict{margin-top:10px;color:#fdd097}
+#bottom{font-size:14px;margin:20px 0 26px;max-width:890px}
+#save:disabled{opacity:.4;cursor:default}
+@media(max-width:850px){.grid{grid-template-columns:1fr}article{padding:18px}header>div,main{padding:0 15px}nav a{padding:6px 10px;font-size:14px}}
+@media(max-width:530px){header>div{gap:12px;font-size:13px}strong{font-size:19px}td,th{padding:3px}td:nth-child(2){font-size:14px}input{max-width:79px;padding:6px 3px}#lang{padding:5px 8px}article{padding:14px}.row{font-size:14px}}
+</style>
+<header><div><strong>DimSift</strong><a id="back"></a><a href="https://github.com/TKSBG/DimSift">GitHub ↗</a><button id="lang"></button></div></header>
+<main>
+<h1 id="title"></h1><p id="intro"></p>
+<nav></nav>
+<div class="grid">
+<article>
+<div class="row"><h2 id="name"></h2><button id="reset"></button></div>
+<table><thead><tr><th></th><th id="term"></th><th id="nom"></th><th id="tol"></th></tr></thead><tbody></tbody></table>
+<div class="row"><a id="print" target="_blank" rel="noopener"></a><button id="save"></button></div>
+</article>
+<article id="output" aria-live="polite">
+<p id="worst"></p><div id="range"></div><div id="eq"></div>
+<div id="verdict"></div><hr style="border:0;border-top:1px solid #365468;margin:20px 0">
+<h2 id="contributions"></h2>
+<div id="track" aria-hidden="true"></div>
+<ul id="list"></ul>
+</article>
+</div>
+<p id="bottom"></p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh');
+const t=(en,cn)=>zh?cn:en;
+const data={
+ flange:['DS-001','Hub length','轮毂段长度',[
+  ['overall','Overall','总长',1,84,.10],['flange','Flange','法兰厚度',-1,22,.05],['nose','Nose','外圆台阶',-1,16,.10]]],
+ spindle:['DS-002','Land beside the groove','环槽左侧轴段长度',[
+  ['overall','Overall','总长',1,206,.10],['shoulder','To flange','至凸肩',-1,86,.05],['flange','Flange','凸肩宽',-1,24,.05],['groove','Groove','槽宽',-1,7,.05],['end','Right land','槽至右端',-1,35,.05]]],
+ plate:['DS-003','Overall slot length','长圆槽总长',[
+  ['pitch','Centre pitch','端圆心距',1,30,.05],['width','Slot width','槽宽',1,16,.05]]],
+ link:['DS-004','Thickness below recess','锪孔底部余厚',[
+  ['plate','Plate','板厚',1,24,.05],['depth','Depth','锪孔深',-1,6,.05]]],
+ fit:['LAB','Assembly clearance','装配间隙',[
+  ['housing','Housing','壳体',1,30,.05],['insert','Insert','嵌件',-1,22,.02],['shim','Shim','垫片',-1,7.9,.05]]]
+};
+const colors=['#76e5cd','#80bcfe','#f8c371','#d0b0ff','#f78d87'];
+let key,payload;
+const fmt=n=>(n/1000).toFixed(3).replace(/(\.\d\d)0$/,'$1');
+function update(){
+ const rows=data[key][3],fields=[...document.querySelectorAll('input')];
+ const values=fields.map(f=>{
+  const v=f.value.trim();
+  const ok=/^\d{1,6}(?:\.\d{1,3})?$/.test(v);
+  f.setAttribute('aria-invalid',!ok);
+  return ok?Math.round(Number(v)*1000):NaN;
+ });
+ payload=null;
+ $('save').disabled=true;
+ for(const id of ['list','track','eq','verdict'])$(id).replaceChildren();
+ if(values.some(Number.isNaN)){
+  $('range').textContent=t('Use 0 to 999999.999 mm, up to 3 decimals.','请填 0 至 999999.999 毫米，最多三位小数。');
+  return;
+ }
+ const variables={},terms={},equation=[];
+ let center=0,half=0;
+ rows.forEach(([id,en,cn,sign],i)=>{
+  const [n,d]=values.slice(i*2,i*2+2);
+  variables[id]=[(n-d)/1000,(n+d)/1000];terms[id]=sign;
+  center+=n*sign;half+=d;
+  equation.push((i?(sign===1?' + ':' − '):'')+n/1000);
+ });
+ $('range').textContent=fmt(center-half)+' – '+fmt(center+half)+' mm';
+ $('eq').textContent=equation.join('')+' = '+fmt(center)+' ± '+fmt(half);
+ const model={variables,terms};
+ if(key==='fit'){
+  model.limits=[.02,.18];
+  $('verdict').textContent=(center-half>=20&&center+half<=180?t('Within target','落在目标内'):t('Outside target','超出目标'))+' · 0.02 – 0.18 mm';
+ }
+ rows.forEach(([id,en,cn],i)=>{
+  const d=values[i*2+1],pct=half?d/half*100:0;
+  const bar=document.createElement('i');bar.style.background=colors[i];bar.style.width=pct+'%';
+  $('track').append(bar);
+  const li=document.createElement('li'),dot=document.createElement('i'),num=document.createElement('span');
+  dot.style.background=colors[i];num.textContent=fmt(d)+' mm  ·  '+pct.toFixed(1)+'%';
+  li.append(dot,t(en,cn),num);$('list').append(li);
+ });
+ payload={tool:'stack',data:model};$('save').disabled=false;
+}
+function render(keep=false){
+ const saved=keep?[...document.querySelectorAll('input')].map(x=>x.value):[];
+ const hash=location.hash.slice(1);
+ key=Object.hasOwn(data,hash)?hash:'spindle';
+ const [code,en,cn,rows]=data[key];
+ const lang=zh?'zh':'en';
+ document.documentElement.lang=lang;
+ document.title='DimSift · '+t(en,cn);
+ $('lang').textContent=t('中文','English');
+ $('title').textContent=t('Where does the tolerance go?','哪一环对总公差影响最大？');
+ $('intro').textContent=t('Change a dimension or its ± tolerance. Watch both limits move, then export the same stack to Python.','修改名义尺寸或对称公差，观察上下限变化。可以把当前尺寸链导出到 Python 复算。');
+ $('name').textContent=code+'  /  '+t(en,cn);
+ $('print').hidden=key==='fit';
+ $('print').textContent=t('View drawing B ↗','查看修订图 B ↗');
+ $('print').href='examples/'+key+'/after.pdf';
+ $('back').href='demo.html?lang='+lang+'#'+(key==='fit'?'spindle':key)+'/after';
+ $('back').textContent=t('Drawings','返回图纸');
+ $('term').textContent=t('Term','组成环');$('nom').textContent=t('Size · mm','尺寸 · mm');$('tol').textContent='± mm';
+ $('worst').textContent=t('WORST-CASE RANGE','极限叠加区间');
+ $('contributions').textContent=t('Share of total ± tolerance','各环占总公差的比例');
+ $('reset').textContent=t('Reset','重置');$('save').textContent=t('Export JSON ↓','导出 JSON ↓');
+ $('bottom').textContent=t('Teaching examples. Each term varies independently within symmetric limits. The assembly target applies only to LAB. These calculated spans exclude form and orientation errors. No release decision. Recalculate with python -m dimsift.tolerance stack.json --pretty.',
+ '教学示例，假定各组成环独立取极限且公差对称。只有装配示例设有目标区间。未计入形状和方向误差，推算值不作为放行依据。命令行复算用 python -m dimsift.tolerance stack.json --pretty。');
+ const nav=document.querySelector('nav'),body=document.querySelector('tbody');
+ nav.replaceChildren();body.replaceChildren();
+ Object.keys(data).forEach((k,i)=>{
+  const a=document.createElement('a');a.href='#'+k;
+  a.textContent=t(['Flange','Spindle','Plate','Link','Assembly'][i],['法兰套','阶梯轴','定位板','连杆','装配'][i]);
+  a.setAttribute('aria-current',k===key);nav.append(a);
+ });
+ rows.forEach(([id,e,c,s,n,d],i)=>{
+  const tr=body.insertRow();tr.insertCell().textContent=s>0?'+':'−';tr.insertCell().textContent=t(e,c);
+  [n,d].forEach((v,j)=>{
+   const f=document.createElement('input');f.inputMode='decimal';f.maxLength=10;
+   f.value=saved[2*i+j]??(j?v.toFixed(2):v);
+   f.setAttribute('aria-label',t(e,c)+' '+(j?t('tolerance','公差'):t('size','尺寸')));
+   f.oninput=update;tr.insertCell().append(f);
+  });
+ });
+ update();
+}
+$('save').onclick=()=>{
+ if(!payload)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+ a.download='stack.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('reset').onclick=()=>render();
+$('lang').onclick=()=>{zh=!zh;render(true)};
+window.onhashchange=()=>render();
+render();
+</script>
+</html>

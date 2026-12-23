@@ -1,0 +1,4 @@
+interface:
+  display_name: "DimSift Tolerance Review"
+  short_description: "Test signed stacks, datum order and measurement limits"
+  default_prompt: "Use $tolerance-review to check this gap and show which dimensions can violate the target."

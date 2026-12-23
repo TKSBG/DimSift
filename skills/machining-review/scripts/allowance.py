@@ -1,4 +1,4 @@
-"""Check minimum radial machining allowance between two circular envelopes."""
+"""Check minimum radial machining allowance for concentric envelopes or planar faces."""
 
 import argparse
 import csv
@@ -32,20 +32,20 @@ def check(row):
     feature, kind, *values = (item.strip() for item in row)
     if not feature or not feature[0].isalnum() or not feature.isprintable():
         raise ValueError("feature must be printable and start with a letter or digit")
-    if kind not in ("od", "bore"):
-        raise ValueError("kind must be od or bore")
+    if kind not in ("od", "bore", "face+", "face-"):
+        raise ValueError("kind must be od, bore, face+ or face-")
 
     s_min, s_max, f_min, f_max, offset, required = (
         number(field, value) for field, value in zip(HEADER[2:], values)
     )
-    if s_min <= 0 or f_min <= 0:
+    if kind in ("od", "bore") and min(s_min, f_min) <= 0:
         raise ValueError("diameters must be positive")
     if s_min > s_max or f_min > f_max:
-        raise ValueError("minimum diameter exceeds maximum")
+        raise ValueError("lower limit exceeds upper limit")
 
     # The smallest outside stock or largest existing bore limits cleanup.
-    difference = s_min - f_max if kind == "od" else f_min - s_max
-    minimum = difference / 2 - offset
+    difference = s_min - f_max if kind in ("od", "face+") else f_min - s_max
+    minimum = difference / (2 if kind in ("od", "bore") else 1) - offset
     margin = minimum - required
     return (
         feature, kind, display(minimum), display(required), display(margin),
@@ -77,7 +77,7 @@ def evaluate(source):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("csv_path", type=Path, help="UTF-8 CSV with diameters in mm")
+    parser.add_argument("csv_path", type=Path, help="UTF-8 CSV with dimensions in mm")
     args = parser.parse_args()
     try:
         with args.csv_path.open(encoding="utf-8-sig", newline="") as source:

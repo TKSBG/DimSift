@@ -2,6 +2,7 @@
 
 import csv
 import io
+import json
 import re
 import subprocess
 import sys
@@ -35,7 +36,7 @@ def rows(result):
 
 class SkillPackagingTests(unittest.TestCase):
     def test_local_resources_ship_inside_each_skill(self):
-        for name in ("drawing-review", "blind-drawing-review", "machining-review"):
+        for name in ("drawing-review", "blind-drawing-review", "machining-review", "view-planning", "tolerance-review"):
             skill = SKILLS / name
             entry = (skill / "SKILL.md").read_text(encoding="utf-8")
             for target in re.findall(r"\]\(([^)]+)\)", entry):
@@ -44,6 +45,28 @@ class SkillPackagingTests(unittest.TestCase):
                     self.assertIn(skill.resolve(), resource.parents)
                     self.assertTrue(resource.is_file(), resource)
                     self.assertGreater(resource.stat().st_size, 0)
+
+
+class CoordinateTests(unittest.TestCase):
+    def test_rotation_mirror_and_wrong_point(self):
+        spec = json.loads((MACHINING / "assets/setup.json").read_text(encoding="utf8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "setup.json"
+
+            def check(expected):
+                path.write_text(json.dumps(spec), encoding="utf8")
+                p = subprocess.run([sys.executable, "-B", "scripts/setup.py", path],
+                                   cwd=MACHINING, capture_output=True, timeout=10)
+                self.assertEqual(p.returncode, expected, p.stderr)
+
+            check(0)
+            spec["matrix"][2][2] = -1
+            spec["witness"][3][1][2] = -5
+            check(2)
+            spec["kind"] = "projection"
+            check(0)
+            spec["witness"][-1][1][0] += 1
+            check(2)
 
 
 class AllowanceTests(unittest.TestCase):
@@ -85,6 +108,11 @@ class AllowanceTests(unittest.TestCase):
         self.assertEqual(first["margin_mm"], "-0.0000000000005")
         self.assertEqual(first["result"], "FAIL")
         self.assertEqual(second["result"], "PASS")
+
+    def test_plane_allowances_use_full_distance_on_both_sides(self):
+        result = self.run_csv(HEADER + "A,face+,12.7,13,12,12.2,0.1,0.4\nB,face-,1,1.2,1.4,1.6,0.05,0.2\n")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual([r["minimum_mm"] for r in rows(result)], ["0.4", "0.15"])
 
     def test_invalid_inputs_do_not_emit_partial_reports(self):
         valid = HEADER + "A,od,10,11,8,9,0,0.1\n"

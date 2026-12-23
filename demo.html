@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DimSift · DS-001</title>
+<title>DimSift · Interactive drawing review</title>
+<meta name="description" content="Explore four ZWCAD Mechanical drawings, compare each repair and try an interactive tolerance stack. Open source and available offline.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:15px "Segoe UI","Microsoft YaHei",sans-serif;color:#1b3448;background:#e9eef1}
@@ -41,9 +42,12 @@ section{height:calc(100dvh - 164px)}
 #limit{font-size:12px}
 @media(max-width:1050px){#cases button{gap:7px;padding:0 12px}#limit{display:none}#focus{flex:1.3}}
 @media(max-width:740px){#cases{padding:0;height:60px;gap:0}#cases button{flex-direction:column;font-size:12px;padding:0 3px;gap:1px;flex:1}#cases svg{height:23px}#focus{display:none}section{height:calc(100dvh - 208px);min-height:320px}}
+@media(min-width:1110px){.name:after{content:"GitHub ↗";color:#78e4d0;letter-spacing:0;font:13px "Segoe UI",sans-serif;margin-left:6px}}
+@media(max-width:920px){nav button b{display:none}}
+@media(max-width:440px){footer{gap:7px;font-size:11px}footer a{white-space:nowrap}#label{line-height:1.15}}
 </style>
 <header>
-<div class="name"><svg width="33" height="33" viewBox="0 0 36 36" fill="none" stroke="#55deca" stroke-width="2.8"><path d="M3 13V4h9m12 0h9v9M3 23v9h9m12 0h9v-9"/><circle cx="18" cy="18" r="9"/><path d="M7 18h22" stroke="#fff" stroke-width="2.3"/></svg>DimSift<span id="number">DS-001</span></div>
+<a class="name" href="https://github.com/TKSBG/DimSift" target="_blank" rel="noopener" title="DimSift on GitHub"><svg width="33" height="33" viewBox="0 0 36 36" fill="none" stroke="#55deca" stroke-width="2.8"><path d="M3 13V4h9m12 0h9v9M3 23v9h9m12 0h9v-9"/><circle cx="18" cy="18" r="9"/><path d="M7 18h22" stroke="#fff" stroke-width="2.3"/></svg>DimSift<span id="number">DS-001</span></a>
 <nav><button></button><button></button><button></button><button></button></nav>
 <button id="language"></button>
 </header>
@@ -58,7 +62,7 @@ section{height:calc(100dvh - 164px)}
 <aside hidden><button></button><button></button></aside>
 <img hidden id="paper" alt="">
 </section>
-<footer><span id="label"></span><span id="focus"></span><span id="limit"></span><a id="source" target="_blank" rel="noopener"></a></footer>
+<footer><span id="label"></span><span id="focus"></span><span id="limit"></span><a id="stack" href="tolerance.html"></a><a id="source" target="_blank" rel="noopener"></a></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -98,6 +102,8 @@ function render(){
  });
  $('label').textContent=t([names[active]+'  /  STEP','ZWCAD Mechanical  ·  A3  /  Rev A · Seeded faults','ZWCAD Mechanical  ·  A3  /  Rev B','Rev B  /  Blank training forms'],
  [names[active]+'  /  STEP','中望 CAD 机械版  ·  A3  /  A 版 · 预置问题','中望 CAD 机械版  ·  A3  /  B 版','B 版  /  可填写的空白样卡'])[page];
+ $('stack').textContent=t('Stack calculator','尺寸链试算');
+ $('stack').href='tolerance.html?lang='+(zh?'zh':'en')+'#'+keys[active];
  $('limit').textContent=t('Training only · Do not manufacture','教学示例，禁止加工');
  $('source').textContent=(page===0?t('Get STEP','下载 STEP'):page===3?t('Fillable PDF','打开可填 PDF'):t('Original PDF','打开原图 PDF'))+' ↗';
  $('source').href=folder+[key+'.step','before.pdf','after.pdf','workshop.pdf'][page];

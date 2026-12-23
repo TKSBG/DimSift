@@ -1,0 +1,4 @@
+interface:
+  display_name: "View planning · 视图布置"
+  short_description: "Check projection, dimension ownership and sheet space."
+  default_prompt: "Use $view-planning to compare two view layouts, listing missing dimensions and unverified assumptions."

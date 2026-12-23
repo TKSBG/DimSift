@@ -2,9 +2,9 @@
 
 **把 CAD 输出的矢量 PDF 交给 DimSift，点一下问题清单，就能在原图上看清哪条线压住了哪个字。** 检查在本机完成，支持中英文离线报告和 JSON。
 
-[English](README.md) · [中望机械版原图](examples/flange/before.pdf) · [修订图](examples/flange/after.pdf) · [STEP](examples/flange/flange.step)
+[**在线审图**](https://tksbg.github.io/DimSift/?lang=zh#flange/before) · [**试算尺寸链**](https://tksbg.github.io/DimSift/tolerance.html?lang=zh#spindle) · [**下载 Windows 离线包与技能**](https://github.com/TKSBG/DimSift/releases/latest) · [English](README.md)
 
-![四套中望机械版 A3 工程图的检查与修订复查](docs/assets/dimsift.gif)
+[![四套中望机械版 A3 工程图的检查与修订复查](docs/assets/dimsift.gif)](https://tksbg.github.io/DimSift/?lang=zh#flange/before)
 
 ## 四个可以切换的案例
 
@@ -67,7 +67,21 @@ dimsift inspect examples/flange/after.pdf --lang zh --html revised.html --json r
 - 报告不能证明尺寸完整、几何公差正确或满足某项国标。所有配套图卡仅供教学，禁止据此生产。
 - 命令行检查无需 CAD 授权、网络或大模型。HTML 内有原图预览，JSON 中有图面文字和坐标，请按原图的保密等级管理。交给智能体前须另行确认数据去向。
 
-## 三个可独立安装的 Skill
+## 这段轴到底有多长
+
+打开[空心阶梯轴修订图](https://tksbg.github.io/DimSift/?lang=zh#spindle/after)。右端面到槽右壁是 35，槽宽 7，所以槽左侧轴段长为 206 − 86 − 24 − 7 − 35 = **54 mm**。各环独立取极限时为 **53.70～54.30 mm**。在[试算页](https://tksbg.github.io/DimSift/tolerance.html?lang=zh#spindle)把总长公差改成 ±0.05，区间就会缩到 **53.75～54.25 mm**。这张图没有给出该段的装配验收限值。
+
+[装配练习](https://tksbg.github.io/DimSift/tolerance.html?lang=zh#fit)给了明确目标。最小间隙初始为 −0.02 mm，试着把壳体和垫片公差分别改成 ±0.04 和 ±0.02，观察结果能否落入 0.02～0.18 mm。数据在浏览器本地计算。下载的 `stack.json` 可用 `python -m dimsift.tolerance stack.json --pretty` 复算。
+
+```sh
+python -m dimsift.tolerance examples/tolerance/stack.json --pretty
+python -m dimsift.tolerance examples/tolerance/allocate.json --pretty
+python skills/view-planning/scripts/plan_views.py skills/view-planning/assets/proposals.json
+```
+
+[八个公差工具](docs/tolerance.md)覆盖配合、极限叠加、公差分配、约束条件下的极值、测量判定、过程能力、基准约束和几何公差采样。用 `python -m pip install ".[mcp]"` 选装 MCP 支持，启动命令为 `python -m dimsift.tolerance.mcp`。另可用 `python -m pip install ".[geometry]"` 安装 [STEP 剖切与投影工具](skills/view-planning/SKILL.md)所需的依赖。
+
+## 五个可独立安装的 Skill
 
 从 [skills](skills) 选择需要的完整子目录，复制到智能体的技能目录，例如 `~/.codex/skills/`。先确认没有同名技能，保留各自的模板和脚本。新开会话使用，运行图面检查的环境需能找到 `dimsift`。
 
@@ -76,7 +90,11 @@ dimsift inspect examples/flange/after.pdf --lang zh --html revised.html --json r
 | [drawing-review](skills/drawing-review/SKILL.md) | 帮我查这两版 PDF 的压线与叠字，逐项核实解决情况，确认原标注仍在。 |
 | [blind-drawing-review](skills/blind-drawing-review/SKILL.md) | 让独立审图员只看图还原特征，再和设计意图对照，标出未能确定的地方。 |
 | [machining-review](skills/machining-review/SKILL.md) | 逐项核对工序、基准和检验覆盖，用附带的脚本计算最坏情况余量。 |
+| [view-planning](skills/view-planning/SKILL.md) | 比较两套布图的视图方向、比例、尺寸归属和预留空间。另可提取单实体 STEP 的剖切交线及保留侧投影。 |
+| [tolerance-review](skills/tolerance-review/SKILL.md) | 算极限，找出最坏组合，核对基准与几何公差采样假设。 |
 
-当前版本公开范围为 PDF 检查器、三个技能及教学样例。中望机械版出图使用的本地 MCP、通用 DWG 编辑和自动公差设计不包含在内。
+## 需要读取 CAD 原生标注时
+
+[中望机械版 MCP](https://github.com/TKSBG/zwcad-mechanical-mcp) 可以只读解析受支持的 DXF 实体。若 Windows 上有多个按需使用的 stdio MCP 服务，可用 [EngGate](https://github.com/TKSBG/EngGate) 管理它们的启动与空闲退出。两个项目均可单独使用。
 
 [测试与贡献](CONTRIBUTING.md) · [Apache-2.0](LICENSE) · 独立项目，与中望软件无隶属关系。

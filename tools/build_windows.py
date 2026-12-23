@@ -21,7 +21,7 @@ EXAMPLES = (
     "model.html", "flange.step", "workshop.pdf", "workshop.json", "card1.png", "card2.png",
 )
 SKILLS = (
-    "blind-drawing-review", "drawing-review", "machining-review",
+    "blind-drawing-review", "drawing-review", "machining-review", "view-planning", "tolerance-review",
 )
 VERSION = re.search(r'^version = "([0-9.]+)"$', (ROOT / "pyproject.toml").read_text(
     encoding="utf-8"), re.MULTILINE).group(1)
@@ -38,18 +38,20 @@ def contents(dist, wheels):
 
     for fname in ("install.cmd", "review.cmd", "bootstrap.py", "review.py", "START.txt"):
         copy(fname, WINDOWS / fname)
-    for fname in ("LICENSE", "demo.html"):
+    for fname in ("LICENSE", "demo.html", "tolerance.html", "docs/tolerance.md"):
         copy(fname, ROOT / fname)
     for case in ("flange", "spindle", "plate", "link"):
         for fname in EXAMPLES:
             name = "examples/" + case + "/" + fname.replace("flange.step", case + ".step")
             copy(name, ROOT / name)
+    for sample in sorted((ROOT / "examples" / "tolerance").glob("*.json")):
+        copy(sample.relative_to(ROOT).as_posix(), sample)
     for skill in SKILLS:
         folder = ROOT / "skills" / skill
         if not (folder / "SKILL.md").is_file():
             raise FileNotFoundError(f"Missing skill {skill}")
         for path in sorted(folder.rglob("*")):
-            if path.is_file() and path.suffix in (".py", ".md", ".csv", ".yaml"):
+            if path.is_file() and path.suffix in (".py", ".md", ".csv", ".yaml", ".json"):
                 copy(path.relative_to(ROOT).as_posix(), path)
 
     lock = []

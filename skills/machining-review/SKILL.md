@@ -1,6 +1,6 @@
 ---
 name: machining-review
-description: Review machining sequences, setup datums, tolerance transfer and first-piece inspection plans. Includes a local CSV check of worst-case radial stock on outside diameters and bores. Use for 工艺审查, 加工余量 or 首件检验 planning.
+description: Review machining sequences, setup datums, tolerance transfer and first-piece inspection plans. Includes a local CSV check of worst-case stock on diameters, bores and planar faces. Use for 工艺审查, 加工余量 or 首件检验 planning.
 ---
 
 # Review a machining plan
@@ -30,10 +30,10 @@ Return the supported conclusions, open assumptions, and the smallest change or
 measurement that would resolve each significant risk. A calculated interval
 alone cannot demonstrate process capability or release a part.
 
-## Optional radial stock check
+## Optional stock check
 
 Run [allowance.py](scripts/allowance.py) with Python 3.8+ from this skill
-folder. It uses the standard library. Both examples are synthetic.
+folder. It uses the standard library. The examples are synthetic.
 
 ```sh
 python scripts/allowance.py assets/allowance-pass.csv
@@ -48,13 +48,13 @@ decimal point.
 | Column | Meaning |
 | --- | --- |
 | `feature` | Unique printable identifier beginning with a letter or digit |
-| `kind` | `od` for an external diameter or `bore` for an existing internal diameter |
-| `stock_min_mm`, `stock_max_mm` | Positive incoming **diameter** limits |
-| `final_min_mm`, `final_max_mm` | Positive outgoing **diameter** limits |
-| `offset_max_mm` | Bound on relative centre displacement, measured radially |
+| `kind` | `od` for an external diameter, `bore` for a bore, or a face direction below |
+| `stock_min_mm`, `stock_max_mm` | Incoming diameter limits or nonnegative face coordinates |
+| `final_min_mm`, `final_max_mm` | Outgoing diameter limits or nonnegative face coordinates |
+| `offset_max_mm` | Bound on relative radial or face-normal displacement |
 | `required_mm` | Required removal per side, supplied by the process planner |
 
-Use circular sections with parallel axes and independently bounded limits.
+For diameters, use circular sections with parallel axes and independently bounded limits.
 Use zero offset only if concentricity is an explicit assumption. An indicator
 reading can include form error. Establish a defensible displacement bound
 before entering it. Treat taper, distortion and other deviations outside
@@ -65,6 +65,12 @@ these envelopes separately.
 | `od` | `(stock_min - final_max) / 2 - offset_max` |
 | `bore` | `(final_min - stock_max) / 2 - offset_max` |
 
+For a plane, reference both surfaces to the same fixed axis origin. Choose
+face+ when material outside the final face lies at greater coordinates,
+face- for smaller coordinates. Face displacement is a worst-case loss.
+The [plane example](assets/faces.csv) gives 0.40 and 0.15 mm available.
+面余量按单面法向坐标差减偏移计算。两次装夹必须先统一坐标基准。
+
 The output CSV gives the minimum, requirement and signed margin. Equality
 passes. A negative minimum means that the final profile may extend beyond
 available material. A negative margin means the specified removal cannot be
@@ -74,3 +80,17 @@ and 2 means invalid input with no result rows.
 In the [counterexample](assets/allowance-fail.csv), B1 has a midpoint stock
 diameter of 33.00. At the lower limit only `(32.60 - 32.00) / 2 - 0.05 =
 0.25 mm` remains. The 0.30 mm requirement is missed by 0.05 mm.
+
+## Cross-check setup coordinates
+
+Use [setup.py](scripts/setup.py) with the [rotated example](assets/setup.json).
+From this skill directory run `python scripts/setup.py assets/setup.json`.
+For each pair of control points, `target = matrix × source + offset` in mm.
+Check the first four non-coplanar points against independent evidence.
+A rigid setup must preserve handedness. Only a declared `projection` can
+reflect coordinates. The numeric consistency thresholds assume exact
+teaching coordinates. Never treat them as machining tolerances.
+This check has no controller connection and emits no machine instructions.
+
+在源坐标和目标坐标各取四个以上对应点，前四点不能共面。脚本检查正反算、
+正交性和镜像。独立核实装夹方向与工件原点，避免用同一组公式自证。

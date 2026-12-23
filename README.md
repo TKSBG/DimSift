@@ -2,9 +2,9 @@
 
 **Catch lines through dimensions and overlapping notes in CAD PDFs.** Run one local command, open the annotated sheet in your browser and click any finding to see the original lettering.
 
-[简体中文](README.zh-CN.md) · [Try the drawings](#spot-the-four-edits) · [Check the STEP geometry](docs/geometry.md) · [Agent skills](#three-review-skills)
+[**Try the live demo**](https://tksbg.github.io/DimSift/?lang=en#flange/before) · [**Tolerance calculator**](https://tksbg.github.io/DimSift/tolerance.html?lang=en#spindle) · [**Downloads**](https://github.com/TKSBG/DimSift/releases/latest) · [简体中文](README.zh-CN.md)
 
-![DimSift inspecting four ZWCAD Mechanical drawings and their revisions](docs/assets/dimsift.gif)
+[![DimSift inspecting four ZWCAD Mechanical drawings and their revisions](docs/assets/dimsift.gif)](https://tksbg.github.io/DimSift/?lang=en#flange/before)
 
 ## Four parts, four reading challenges
 
@@ -70,7 +70,21 @@ DimSift reads vector strokes and text objects with PDFium, identifies geometrica
 - Some intentional crossings will be flagged. Zero findings cannot establish dimension completeness, GD&T correctness, standards compliance or fitness for machining.
 - Inspection runs locally without a CAD license, cloud service or AI model. Treat reports as sensitive copies of your drawing. Only open trusted files. The optional agent workflows follow the data policy of your own agent host.
 
-## Three review skills
+## What controls the 54 mm land?
+
+On [the spindle drawing](https://tksbg.github.io/DimSift/?lang=en#spindle/after), the groove is located from the right. Subtracting 86, 24, 7 and 35 from 206 leaves **54 mm**. Independent limit stacking gives **53.70–54.30 mm**. Change the overall tolerance to ±0.05 in the [calculator](https://tksbg.github.io/DimSift/tolerance.html?lang=en#spindle) and the range narrows to **53.75–54.25 mm**. The drawing gives no assembly limit for the derived length.
+
+Try the [assembly challenge](https://tksbg.github.io/DimSift/tolerance.html?lang=en#fit). The opening clearance can reach −0.02 mm. Adjust the housing and shim tolerances to stay within 0.02–0.18 mm. Export `stack.json` to check it locally with `python -m dimsift.tolerance stack.json --pretty`. Inputs stay in your browser.
+
+```sh
+python -m dimsift.tolerance examples/tolerance/stack.json --pretty
+python -m dimsift.tolerance examples/tolerance/allocate.json --pretty
+python skills/view-planning/scripts/plan_views.py skills/view-planning/assets/proposals.json
+```
+
+[Eight tolerance tools](docs/tolerance.md) cover fits, linear stacks, allocation, constrained extrema, measurement decisions, capability, datum constraints and sampled GD&T. Optional stdio MCP support is available with `python -m pip install ".[mcp]"` and `python -m dimsift.tolerance.mcp`. Use `python -m pip install ".[geometry]"` for the optional [STEP section tool](skills/view-planning/SKILL.md).
+
+## Five review skills
 
 Copy selected folders under [skills](skills) into your agent's skills directory, such as `~/.codex/skills/`. Keep the assets and scripts together. Check for a same-name folder before copying. Start a new session in an environment where the CLI is available.
 
@@ -79,7 +93,13 @@ Copy selected folders under [skills](skills) into your agent's skills directory,
 | [drawing-review](skills/drawing-review/SKILL.md) | Inspect the plot and verify whether each mark actually obscures text. Compare revisions. |
 | [blind-drawing-review](skills/blind-drawing-review/SKILL.md) | Give a fresh reader only the drawing. Compare their reconstruction with the intended features afterwards. |
 | [machining-review](skills/machining-review/SKILL.md) | Trace datums, operations and inspection needs. Run the supplied worst-case stock allowance examples. |
+| [view-planning](skills/view-planning/SKILL.md) | Compare projection, clearance and dimension coverage. Extract section and projection curves from a single-solid STEP file. |
+| [tolerance-review](skills/tolerance-review/SKILL.md) | Find worst cases and audit assumptions behind fits, datum sequences and sampled GD&T. |
 
-This release contains the PDF checker, skills and teaching examples. CAD automation, DWG editing and a general STEP-to-drawing converter are outside its scope. **Training material only. Do not manufacture from the supplied files.**
+## Working with native CAD annotations?
+
+[ZWCAD Mechanical MCP](https://github.com/TKSBG/zwcad-mechanical-mcp) reads supported native DXF entities. [EngGate](https://github.com/TKSBG/EngGate) starts stdio MCP backends on demand on Windows. Both projects work independently of DimSift.
+
+**Training material only. Do not manufacture from the supplied files.**
 
 [Contributing & tests](CONTRIBUTING.md) · [Apache-2.0](LICENSE) · Independent project, unaffiliated with ZWSOFT.

@@ -1,4 +1,5 @@
 DimSift  |  Windows x64  |  CPython 3.12  |  离线安装
+TKSBG and DimSift contributors  ·  https://github.com/TKSBG/DimSift
 
 直接体验
 完整解压到可写的本地文件夹，双击 demo.html。模型需要 WebGL 2。

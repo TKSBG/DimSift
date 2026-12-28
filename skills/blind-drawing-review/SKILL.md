@@ -1,9 +1,12 @@
 ---
 name: blind-drawing-review
 description: Run an independent, drawing-only interpretation of a mechanical part before revealing the model or expected answers. Use for blind reviews, 盲审, 图纸盲读 and testing whether a drawing communicates the intended part.
+license: Apache-2.0
 ---
 
 # Blind drawing review
+
+DimSift · TKSBG and DimSift contributors · <https://github.com/TKSBG/DimSift> · [Apache-2.0](LICENSE)
 
 ## Prepare a clean reading
 

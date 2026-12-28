@@ -1,5 +1,7 @@
 # DimSift · CAD PDF Inspection & Tolerance Analysis
 
+[TKSBG](https://github.com/TKSBG/DimSift) and DimSift contributors · [Project and license](AUTHORS.md) · [Cite DimSift](CITATION.cff)
+
 **Does that leader actually cross a digit, or does it pass through the gap?** DimSift checks every page of a vector PDF on your machine. Click a finding to zoom straight to the dimension, deviation or note on the plotted sheet.
 
 [**Layout and section walkthrough**](docs/view-planning.md#layout-and-section-review) · [**Find four clashes on a flange**](https://tksbg.github.io/DimSift/?lang=en#flange/before) · [**Try the clearance calculator**](https://tksbg.github.io/DimSift/tolerance.html?lang=en#fit) · [**Download for Windows, source & skills**](https://github.com/TKSBG/DimSift/releases/latest) · [简体中文](README.zh-CN.md)

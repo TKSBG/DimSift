@@ -1,5 +1,7 @@
 # DimSift · 机械工程图审查与公差分析
 
+[TKSBG](https://github.com/TKSBG/DimSift) 和 DimSift 贡献者 · [项目与许可](AUTHORS.md) · [引用](CITATION.cff)
+
 **图上的线究竟压到了数字，还是刚好从字缝里穿过？** DimSift 在本机逐页检查 CAD 导出的矢量 PDF，把压线和叠字标在图上。点选一项就能放大到对应的尺寸、偏差或技术说明。
 
 [**布图与剖切原理**](docs/view-planning.md) · [**找出法兰套的四处干扰**](https://tksbg.github.io/DimSift/?lang=zh#flange/before) · [**试算装配间隙**](https://tksbg.github.io/DimSift/tolerance.html?lang=zh#fit) · [**下载 Windows 离线包、源码和技能**](https://github.com/TKSBG/DimSift/releases/latest) · [English](README.md)

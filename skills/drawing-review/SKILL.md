@@ -1,9 +1,12 @@
 ---
 name: drawing-review
 description: Inspect a mechanical vector PDF with DimSift for linework crossing text, verify candidates against the printed view, and compare revisions. Use for drawing legibility checks, 图线压字 or 文字碰撞.
+license: Apache-2.0
 ---
 
 # Review line and text collisions
+
+DimSift · TKSBG and DimSift contributors · <https://github.com/TKSBG/DimSift> · [Apache-2.0](LICENSE)
 
 ## Run the local check
 

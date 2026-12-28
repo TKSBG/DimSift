@@ -1,9 +1,12 @@
 ---
 name: tolerance-review
 description: Review a mechanical tolerance chain, hole and shaft fit, datum setup, sampled geometric tolerance or measurement decision with DimSift. Use for 公差分配、极限尺寸、配合间隙、基准顺序、位置度、测量不确定度 and process capability questions.
+license: Apache-2.0
 ---
 
 # Review a tolerance model
+
+DimSift · TKSBG and DimSift contributors · <https://github.com/TKSBG/DimSift> · [Apache-2.0](LICENSE)
 
 ## Establish the evidence
 

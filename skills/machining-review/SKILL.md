@@ -1,9 +1,12 @@
 ---
 name: machining-review
 description: Review machining sequences, setup datums, tolerance transfer and first-piece inspection plans. Includes a local CSV check of worst-case stock on diameters, bores and planar faces. Use for 工艺审查, 加工余量 or 首件检验 planning.
+license: Apache-2.0
 ---
 
 # Review a machining plan
+
+DimSift · TKSBG and DimSift contributors · <https://github.com/TKSBG/DimSift> · [Apache-2.0](LICENSE)
 
 ## Trace requirements through operations
 

@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dimsift"
-version = "0.3.0"
+version = "0.3.1"
 description = "Inspect vector drawing PDFs for line-on-text and text-on-text collisions, locally."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
-license-files = ["LICENSE"]
-authors = [{name = "DimSift contributors"}]
+license-files = ["LICENSE", "AUTHORS.md", "CITATION.cff"]
+authors = [{name = "TKSBG"}, {name = "DimSift contributors"}]
 dependencies = ["pypdfium2>=5.13,<6","Pillow>=10.3"]
 keywords = ["engineering-drawing", "pdf", "CAD", "manufacturing", "inspection"]
 classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Visualization"]

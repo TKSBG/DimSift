@@ -38,7 +38,7 @@ def contents(dist, wheels):
 
     for fname in ("install.cmd", "review.cmd", "bootstrap.py", "review.py", "START.txt"):
         copy(fname, WINDOWS / fname)
-    for fname in ("LICENSE", "demo.html", "tolerance.html", "docs/tolerance.md"):
+    for fname in ("LICENSE", "AUTHORS.md", "CITATION.cff", "demo.html", "tolerance.html", "docs/tolerance.md"):
         copy(fname, ROOT / fname)
     for case in ("flange", "spindle", "plate", "link"):
         for fname in EXAMPLES:
@@ -48,10 +48,11 @@ def contents(dist, wheels):
         copy(sample.relative_to(ROOT).as_posix(), sample)
     for skill in SKILLS:
         folder = ROOT / "skills" / skill
-        if not (folder / "SKILL.md").is_file():
+        if not all((folder / name).is_file() for name in ("SKILL.md", "LICENSE")):
             raise FileNotFoundError(f"Missing skill {skill}")
         for path in sorted(folder.rglob("*")):
-            if path.is_file() and path.suffix in (".py", ".md", ".csv", ".yaml", ".json"):
+            if path.is_file() and (path.name == "LICENSE" or path.suffix in (
+                    ".py", ".md", ".csv", ".yaml", ".json")):
                 copy(path.relative_to(ROOT).as_posix(), path)
 
     lock = []

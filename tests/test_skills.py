@@ -38,6 +38,7 @@ class SkillPackagingTests(unittest.TestCase):
     def test_local_resources_ship_inside_each_skill(self):
         for name in ("drawing-review", "blind-drawing-review", "machining-review", "view-planning", "tolerance-review"):
             skill = SKILLS / name
+            self.assertEqual((skill / "LICENSE").read_bytes(), (SKILLS.parent / "LICENSE").read_bytes())
             entry = (skill / "SKILL.md").read_text(encoding="utf-8")
             for target in re.findall(r"\]\(([^)]+)\)", entry):
                 with self.subTest(skill=name, resource=target):

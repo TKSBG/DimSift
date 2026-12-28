@@ -1,9 +1,12 @@
 ---
 name: view-planning
 description: Compare mechanical drawing layouts in first or third angle, check stated feature and dimension coverage, and optionally sample a planar STEP section. Use for 视图布置、剖视投影、尺寸漏标和详图比例复核.
+license: Apache-2.0
 ---
 
 # Plan a sheet around what the reader must recover
+
+DimSift · TKSBG and DimSift contributors · <https://github.com/TKSBG/DimSift> · [Apache-2.0](LICENSE)
 
 1. Freeze the drawing revision and record projection, units, inner frame,
    title block, notes and the usable annotation space. Inventory independent
